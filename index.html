@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jelajahi menu Kedai Tong Djajakarta dan pesan makanan serta minuman favoritmu."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Kedai Tong Djajakarta — Dari Mahasiswa, Untuk Kamu Semua</title>
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="./src/output.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#" data-go-to="home" aria-label="Kedai Tong Djajakarta, beranda">
+          <img src="./assets/kedai-logo.png" alt="" class="brand-logo" />
+          <span class="brand-copy">
+            <strong>Kedai Tong Djajakarta</strong>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button class="icon-button admin-button" id="admin-button" aria-label="Login admin" title="Login admin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.7 3-5.5 7-5.5s6.3 1.8 7 5.5"></path></svg>
+          </button>
+          <button class="cart-header-button" id="header-cart-button" aria-label="Buka keranjang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg>
+            <span>Keranjang</span><b id="header-cart-count">0</b>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-view" id="home-view" data-page="home">
+        <section class="hero-shell section-wrap" id="beranda">
+          <button class="address-card" id="open-location" aria-label="Lihat alamat dan jam operasional kedai">
+            <span class="address-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            </span>
+            <span class="address-copy">
+              <strong>Basement GKB 2, UMM</strong>
+              <span>Senin–Jumat · 09.00–16.00 WIB</span>
+            </span>
+            <span class="address-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <div class="showcase-carousel" role="region" aria-label="Informasi Kedai Tong Djajakarta">
+            <div class="carousel-track" id="carousel-track" tabindex="0" aria-roledescription="carousel">
+              <article class="carousel-slide banner-slide" role="group" aria-roledescription="slide" aria-label="1 dari 4">
+                <img src="./assets/kedai-banner.png" alt="Banner Kedai Tong Djajakarta — UMM P2MW Entrepreneur Corner" />
+              </article>
+
+              <article class="carousel-slide about-slide" id="tentang" role="group" aria-roledescription="slide" aria-label="2 dari 4">
+                <div class="about-layout">
+                  <h2>Dari Mahasiswa,<br /><em>Untuk Kamu Semua.</em></h2>
+                  <div class="about-copy">
+                    <p>Kisah kami bukan sekadar tentang bubur dan kopi. Kedai Tong Djajakarta adalah bukti nyata bahwa mimpi bisa diwujudkan dari bangku kuliah. Dirintis oleh Naufal Atha, seorang mahasiswa sepertimu, usaha ini lahir dari ide kreatif dan semangat yang tak pernah padam.</p>
+                    <p>Berkat proposal yang matang dan perencanaan yang rapi, kami berhasil menjadi salah satu usaha yang lolos pendanaan P2MW di bidang F&amp;B. Ini adalah pencapaian yang kami dedikasikan untuk &quot;Tong Family&quot; – kalian semua yang menjadi bagian dari cerita ini.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="carousel-slide social-slide" role="group" aria-roledescription="slide" aria-label="3 dari 4">
+                <div class="social-heading">
+                  <h2>Ikuti keseruan<br /><em>Tong Family.</em></h2>
+                  <p>Kabar terbaru, suasana kedai, dan cerita dari balik meja. Yuk, mampir juga ke media sosial kami.</p>
+                </div>
+                <div class="social-links">
+                  <a href="https://www.instagram.com/kedai_tongdjajakarta/" target="_blank" rel="noopener noreferrer" class="social-card instagram-card">
+                    <span class="social-symbol" aria-hidden="true">◎</span><span><small>FOLLOW US ON</small><strong>Instagram</strong></span><span class="social-out" aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://www.tiktok.com/@kedai.tong.djajakarta" target="_blank" rel="noopener noreferrer" class="social-card tiktok-card">
+                    <span class="social-symbol" aria-hidden="true">♪</span><span><small>WATCH US ON</small><strong>TikTok</strong></span><span class="social-out" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="carousel-slide gallery-slide" role="group" aria-roledescription="slide" aria-label="4 dari 4">
+                <div class="gallery-heading">
+                  <div>
+                    <h2>Selalu ada cerita<br /><em>di setiap singgah.</em></h2>
+                  </div>
+                  <a href="https://www.instagram.com/kedai_tongdjajakarta/" target="_blank" rel="noopener noreferrer" class="text-link">Lihat Instagram <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="photo-grid">
+                  <img src="https://kedaitongdjajakarta.com/images/foto1.jpeg" alt="Suasana Kedai Tong Djajakarta" loading="lazy" />
+                  <img src="https://kedaitongdjajakarta.com/images/foto2.jpeg" alt="Tempat berkumpul di Kedai Tong" loading="lazy" />
+                  <img src="https://kedaitongdjajakarta.com/images/foto3.jpeg" alt="Keseruan Tong Family di kedai" loading="lazy" />
+                  <img src="https://kedaitongdjajakarta.com/images/foto4.jpeg" alt="Suasana ramai di Kedai Tong Djajakarta" loading="lazy" />
+                </div>
+              </article>
+            </div>
+            <div class="carousel-controls" aria-label="Kontrol papan informasi">
+              <div class="carousel-dots" aria-label="Pilih slide">
+                <button class="carousel-dot active" type="button" data-carousel-to="0" aria-label="Tampilkan banner" aria-current="true"></button>
+                <button class="carousel-dot" type="button" data-carousel-to="1" aria-label="Tampilkan tentang kami" aria-current="false"></button>
+                <button class="carousel-dot" type="button" data-carousel-to="2" aria-label="Tampilkan media sosial" aria-current="false"></button>
+                <button class="carousel-dot" type="button" data-carousel-to="3" aria-label="Tampilkan galeri" aria-current="false"></button>
+              </div>
+              <span class="sr-only" id="carousel-status" aria-live="polite">Slide 1 dari 4</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu-section section-wrap" id="menu">
+          <div class="menu-heading">
+            <h2>MENU KEDAI TONG DJAJAKARTA</h2>
+          </div>
+          <label class="search-box" for="menu-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="menu-search" type="search" placeholder="Cari menu favoritmu..." autocomplete="off" />
+            <kbd>⌕</kbd>
+          </label>
+          <div class="menu-toolbar">
+            <div class="category-list" id="category-list" aria-label="Filter menu berdasarkan kategori"></div>
+            <span id="menu-result-count" class="result-count" aria-live="polite"></span>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+          <div class="empty-state hidden" id="empty-menu">
+            <span aria-hidden="true">⌕</span>
+            <h3>Menu belum ditemukan</h3>
+            <p>Coba kata kunci atau kategori lainnya.</p>
+            <button type="button" class="text-link" id="reset-menu-filter">Tampilkan semua menu</button>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-bottom">
+            <span>Sistem pengembangan web: <strong>Dimas Guntur Prasetya Sumoro, Sri Rahayu, Nanda Andriani, dan Nasywah Dzufairah Azahra</strong></span>
+          </div>
+        </footer>
+      </div>
+
+      <section class="page-view secondary-view hidden" id="location-view" data-page="location" aria-labelledby="location-title">
+        <div class="secondary-inner">
+          <button class="back-button" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali</button>
+          <div class="section-kicker"><span>INFO</span> KAMI MENUNGGUMU</div>
+          <h1 id="location-title">Mampir ke <em>kedai, yuk.</em></h1>
+          <div class="location-layout">
+            <div class="location-details">
+              <article><span class="detail-icon">⌖</span><div><small>ALAMAT</small><strong>Basement Gedung Kuliah Bersama (GKB) 2</strong><p>Universitas Muhammadiyah Malang, Kota Malang</p></div></article>
+              <article><span class="detail-icon">◷</span><div><small>JAM OPERASIONAL</small><strong>Senin – Jumat</strong><p>09.00 – 16.00 WIB</p></div></article>
+              <article><span class="detail-icon">♧</span><div><small>PENGAMBILAN PESANAN</small><strong>Pickup langsung di kedai</strong><p>Kami belum menyediakan layanan pengantaran.</p></div></article>
+              <a class="button button-red" href="https://maps.app.goo.gl/XRSgbpXteUWxMFVDA" target="_blank" rel="noopener noreferrer">Buka petunjuk arah <span aria-hidden="true">↗</span></a>
+            </div>
+            <iframe
+              class="map-frame"
+              title="Peta lokasi Kedai Tong Djajakarta di Basement GKB 2 UMM"
+              src="https://www.google.com/maps?q=Kedai%20Tong%20Djajakarta%20Basement%20GKB%202%20UMM&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view secondary-view hidden" id="cart-view" data-page="cart" aria-labelledby="cart-title">
+        <div class="secondary-inner narrow-inner">
+          <button class="back-button" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali ke menu</button>
+          <div class="section-kicker"><span>KERANJANG</span> PESANANMU</div>
+          <h1 id="cart-title">Pilihan <em>yang pas.</em></h1>
+          <div id="cart-content"></div>
+        </div>
+      </section>
+
+      <section class="page-view secondary-view hidden" id="checkout-view" data-page="checkout" aria-labelledby="checkout-title">
+        <div class="secondary-inner narrow-inner">
+          <button class="back-button" type="button" data-go-to="cart"><span aria-hidden="true">←</span> Kembali ke keranjang</button>
+          <div class="section-kicker"><span>CHECKOUT</span> SELANGKAH LAGI</div>
+          <h1 id="checkout-title">Lengkapi <em>pesananmu.</em></h1>
+          <div class="checkout-layout">
+            <form id="checkout-form" class="checkout-form">
+              <label>Nama lengkap<input type="text" name="customerName" placeholder="Nama yang akan memesan" required minlength="2" autocomplete="name" /></label>
+              <label>Nomor WhatsApp<input type="tel" name="customerPhone" placeholder="08xx xxxx xxxx" required inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" /></label>
+              <label>Catatan pesanan <span class="optional">(opsional)</span><textarea name="customerNote" rows="3" placeholder="Contoh: less sugar, tanpa es..."></textarea></label>
+              <div class="checkout-policy"><span>✳</span><p><strong>Pickup langsung di kedai</strong><br />Pembayaran QRIS dan konfirmasi pesanan dilanjutkan melalui WhatsApp admin.</p></div>
+              <button class="button button-red button-full" type="submit">Lanjutkan ke WhatsApp <span aria-hidden="true">↗</span></button>
+            </form>
+            <aside class="checkout-summary" id="checkout-summary"></aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="cart-toast hidden" id="cart-toast" type="button" aria-label="Buka keranjang">
+      <span class="toast-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg>
+      </span>
+      <span class="toast-copy"><strong id="toast-title">Ditambahkan ke keranjang</strong><small id="toast-subtitle">Lihat pesananmu</small></span>
+      <span class="toast-total" id="toast-total"></span>
+      <span class="toast-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <div class="toast-message hidden" id="message-toast" role="status" aria-live="polite"></div>
+    <script src="./js/script.js" defer></script>
+  </body>
+</html>
