@@ -46,7 +46,9 @@
               <strong>Basement GKB 2, UMM</strong>
               <span>Senin–Jumat · 09.00–16.00 WIB</span>
             </span>
-            <span class="address-arrow" aria-hidden="true">↗</span>
+            <span class="address-action" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15m6-12v15"></path><circle cx="15" cy="8" r="2"></circle></svg>
+            </span>
           </button>
 
           <div class="showcase-carousel" role="region" aria-label="Informasi Kedai Tong Djajakarta">
@@ -109,7 +111,7 @@
 
         <section class="menu-section section-wrap" id="menu">
           <div class="menu-heading">
-            <h2>MENU KEDAI TONG DJAJAKARTA</h2>
+            <h2>DAFTAR MENU</h2>
           </div>
           <label class="search-box" for="menu-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -131,7 +133,13 @@
 
         <footer class="site-footer">
           <div class="footer-bottom">
-            <span>Sistem pengembangan web: <strong>Dimas Guntur Prasetya Sumoro, Sri Rahayu, Nanda Andriani, dan Nasywah Dzufairah Azahra</strong></span>
+            <strong class="footer-credit-title">Dikembangkan oleh:</strong>
+            <ul class="footer-credits">
+              <li>Dimas Guntur Prasetya Sumoro</li>
+              <li>Sri Rahayu</li>
+              <li>Nanda Andriani</li>
+              <li>Nasywah Dzufairah Azahra</li>
+            </ul>
           </div>
         </footer>
       </div>
@@ -180,24 +188,139 @@
           </div>
         </div>
         <div class="secondary-inner narrow-inner">
+          <h1 class="cart-title">Daftar Pesanan</h1>
           <div id="cart-content"></div>
         </div>
       </section>
 
       <section class="page-view secondary-view hidden" id="checkout-view" data-page="checkout" aria-labelledby="checkout-title">
+        <div class="location-topbar checkout-topbar">
+          <div class="location-topbar-inner">
+            <button class="back-button" type="button" data-go-to="cart"><span aria-hidden="true">←</span> Kembali</button>
+          </div>
+        </div>
         <div class="secondary-inner narrow-inner">
-          <button class="back-button" type="button" data-go-to="cart"><span aria-hidden="true">←</span> Kembali ke keranjang</button>
-          <div class="section-kicker"><span>CHECKOUT</span> SELANGKAH LAGI</div>
-          <h1 id="checkout-title">Lengkapi <em>pesananmu.</em></h1>
+          <h1 class="checkout-title" id="checkout-title">Lengkapi pesananmu</h1>
           <div class="checkout-layout">
             <form id="checkout-form" class="checkout-form">
               <label>Nama lengkap<input type="text" name="customerName" placeholder="Nama yang akan memesan" required minlength="2" autocomplete="name" /></label>
-              <label>Nomor WhatsApp<input type="tel" name="customerPhone" placeholder="08xx xxxx xxxx" required inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" /></label>
+              <label>Nomor WhatsApp<input type="tel" name="customerPhone" placeholder="08xx xxxx xxxx" required inputmode="tel" autocomplete="tel" /></label>
               <label>Catatan pesanan <span class="optional">(opsional)</span><textarea name="customerNote" rows="3" placeholder="Contoh: less sugar, tanpa es..."></textarea></label>
-              <div class="checkout-policy"><span>✳</span><p><strong>Pickup langsung di kedai</strong><br />Pembayaran QRIS dan konfirmasi pesanan dilanjutkan melalui WhatsApp admin.</p></div>
+              <section class="checkout-information" aria-labelledby="checkout-information-title">
+                <div class="checkout-information-heading">
+                  <span class="information-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 4h10v17H5V6h2"></path><path d="M9 9h5m-5 4h6m-6 4h6"></path><path d="m8 4 2-2h4l2 2"></path></svg>
+                  </span>
+                  <div><strong id="checkout-information-title">INFORMASI</strong><small>Proses pesananmu</small></div>
+                </div>
+                <ol class="checkout-information-list">
+                  <li><span>01</span><p>Pesanan pickup langsung di kedai</p></li>
+                  <li><span>02</span><p>Pembayaran menggunakan QRIS</p></li>
+                  <li><span>03</span><p>Konfirmasi pesanan dilanjutkan melalui WhatsApp</p></li>
+                </ol>
+              </section>
               <button class="button button-red button-full" type="submit">Lanjutkan ke WhatsApp <span aria-hidden="true">↗</span></button>
             </form>
             <aside class="checkout-summary" id="checkout-summary"></aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view hidden" id="admin-login-view" data-page="admin-login">
+        <div class="admin-login-page">
+          <button class="admin-login-back" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali ke kedai</button>
+          <form class="admin-login-card" id="admin-login-form">
+            <img src="./assets/kedai-logo.png" alt="" class="admin-login-logo" />
+            <span class="admin-eyebrow">AREA STAF</span>
+            <h1>Masuk Admin</h1>
+            <p>Masuk untuk mengelola menu Kedai Tong Djajakarta.</p>
+            <p class="admin-demo-notice">Purwarupa UI: isi username dan password apa saja. Login ini belum memakai autentikasi sungguhan.</p>
+            <label>Username<input name="username" type="text" required maxlength="64" autocomplete="username" /></label>
+            <label>Password<input name="password" type="password" required autocomplete="current-password" /></label>
+            <p class="admin-feedback hidden" id="admin-login-feedback" role="alert"></p>
+            <button class="button button-red button-full" type="submit">Masuk ke panel</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page-view hidden" id="admin-dashboard-view" data-page="admin-dashboard" aria-label="Panel admin">
+        <div class="admin-workspace">
+          <button class="admin-sidebar-backdrop hidden" id="admin-sidebar-backdrop" type="button" aria-label="Tutup navigasi admin"></button>
+          <aside class="admin-sidebar" id="admin-sidebar" aria-label="Navigasi admin">
+            <div class="admin-sidebar-brand">
+              <img src="./assets/kedai-logo.png" alt="" />
+              <div><strong>Kedai Tong</strong><small>ADMIN PANEL</small></div>
+              <button class="admin-sidebar-close" id="admin-sidebar-close" type="button" aria-label="Tutup navigasi">×</button>
+            </div>
+            <nav class="admin-navigation">
+              <button class="admin-nav-link active" type="button" data-admin-tab="overview"><span aria-hidden="true">⌂</span> Ringkasan</button>
+              <button class="admin-nav-link" type="button" data-admin-tab="products"><span aria-hidden="true">▤</span> Kelola menu</button>
+            </nav>
+            <button class="admin-nav-link admin-logout" type="button" data-admin-logout><span aria-hidden="true">↪</span> Keluar</button>
+          </aside>
+
+          <div class="admin-main-area">
+            <header class="admin-topbar">
+              <button class="admin-menu-toggle" id="admin-menu-toggle" type="button" aria-label="Buka navigasi admin" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+              </button>
+              <div class="admin-topbar-title"><small>ADMIN PANEL</small><strong id="admin-page-title">Ringkasan</strong></div>
+              <span class="admin-user-label"><span aria-hidden="true"></span> Admin</span>
+            </header>
+
+            <main class="admin-content">
+              <p class="admin-feedback hidden" id="admin-feedback" role="status" aria-live="polite"></p>
+              <p class="admin-prototype-notice">Mode purwarupa: perubahan menu hanya berlaku sementara di halaman ini dan akan kembali ke data awal setelah halaman dimuat ulang.</p>
+
+              <section class="admin-panel" id="admin-overview">
+                <div class="admin-section-heading">
+                  <div><span class="admin-eyebrow">KEDAI TONG DJAJAKARTA</span><h1>Ringkasan</h1><p>Kelola ketersediaan dan informasi menu kedai.</p></div>
+                  <button class="button button-red" type="button" data-admin-tab="products">Kelola menu <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="admin-stat-grid">
+                  <article class="admin-stat-card"><span>Total menu</span><strong id="admin-total-count">0</strong><small>Produk terdaftar</small></article>
+                  <article class="admin-stat-card"><span>Menu tersedia</span><strong id="admin-active-count">0</strong><small>Siap dipesan</small></article>
+                  <article class="admin-stat-card"><span>Sedang habis</span><strong id="admin-soldout-count">0</strong><small>Perlu diperbarui</small></article>
+                </div>
+                <article class="admin-welcome-card"><div><span class="admin-eyebrow">PENGELOLAAN PRODUK</span><h2>Menu kedai, selalu terkini.</h2><p>Tambah menu baru, ubah detail produk, atau perbarui status ketersediaannya.</p></div><button class="button button-red" type="button" data-admin-tab="products">Buka daftar menu <span aria-hidden="true">→</span></button></article>
+              </section>
+
+              <section class="admin-panel hidden" id="admin-products">
+                <div class="admin-section-heading">
+                  <div><span class="admin-eyebrow">KATALOG KEDAI</span><h1>Kelola Menu</h1><p>Tambah, ubah, dan perbarui status menu.</p></div>
+                  <button class="button button-red" id="admin-add-product" type="button">+ Tambah menu</button>
+                </div>
+
+                <section class="admin-editor-card hidden" id="admin-editor">
+                  <div class="admin-editor-heading"><div><span class="admin-eyebrow">DATA PRODUK</span><h2 id="admin-editor-title">Tambah menu</h2></div><button class="admin-icon-button" id="admin-editor-close" type="button" aria-label="Tutup formulir">×</button></div>
+                  <form id="admin-product-form">
+                    <div class="admin-form-grid">
+                      <label>Nama menu<input name="name" type="text" required maxlength="100" placeholder="Contoh: Kopi Susu Mantap" /></label>
+                      <label>Kategori<input name="category" type="text" list="admin-category-options" required maxlength="60" placeholder="Pilih atau tulis kategori" /><datalist id="admin-category-options"></datalist></label>
+                      <label>Harga (Rp)<input name="price" type="number" min="1" step="1" required placeholder="13000" /></label>
+                      <label>Status ketersediaan<select name="status" required><option value="active">Tersedia</option><option value="habis">Habis</option></select></label>
+                      <label class="admin-form-wide">Deskripsi <span class="optional">(opsional)</span><textarea name="description" rows="2" maxlength="1000" placeholder="Deskripsi singkat menu"></textarea></label>
+                      <label>Label <span class="optional">(opsional)</span><input name="label" type="text" maxlength="40" placeholder="Contoh: BEST SELLER" /></label>
+                      <label>Gambar menu<input id="admin-image-input" name="image" type="file" accept="image/png,image/jpeg,image/webp" /><small>PNG, JPG, atau WEBP, maksimal 5 MB. Wajib untuk menu baru.</small></label>
+                    </div>
+                    <div class="admin-image-preview hidden" id="admin-image-preview-wrap"><img id="admin-image-preview" alt="Pratinjau gambar menu" /><span id="admin-image-preview-label">Pratinjau gambar</span></div>
+                    <p class="admin-feedback hidden" id="admin-form-feedback" role="alert"></p>
+                    <div class="admin-form-actions"><button class="button admin-cancel-button" id="admin-cancel-edit" type="button">Batal</button><button class="button button-red" id="admin-save-product" type="submit">Simpan menu</button></div>
+                  </form>
+                </section>
+
+                <div class="admin-table-card">
+                  <div class="admin-table-heading"><div><h2>Daftar produk</h2><p id="admin-table-count">Memuat menu...</p></div><span class="admin-table-hint">Pilih aksi untuk mengubah data</span></div>
+                  <div class="admin-table-scroll">
+                    <table class="admin-product-table">
+                      <thead><tr><th>Menu</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead>
+                      <tbody id="admin-product-rows"></tbody>
+                    </table>
+                  </div>
+                  <p class="admin-empty-state hidden" id="admin-empty-products">Belum ada menu yang terdaftar.</p>
+                </div>
+              </section>
+            </main>
           </div>
         </div>
       </section>
@@ -213,5 +336,6 @@
 
     <div class="toast-message hidden" id="message-toast" role="status" aria-live="polite"></div>
     <script src="./js/script.js" defer></script>
+    <script src="./js/admin.js" defer></script>
   </body>
 </html>

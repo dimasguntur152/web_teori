@@ -1,4 +1,4 @@
-const WHATSAPP_ADMIN = "";
+const WHATSAPP_ADMIN = "+62 851-9603-2874";
 
 const elements = {
   productGrid: document.querySelector("#product-grid"),
@@ -65,11 +65,23 @@ function showMessage(message) {
 }
 
 function showPage(page, addHistory = true) {
+  if (
+    page === "admin-dashboard" &&
+    !document.body.classList.contains("admin-authenticated")
+  ) {
+    page = "admin-login";
+  }
   const target = document.querySelector(`[data-page="${page}"]`);
   if (!target) return;
 
   document.body.classList.toggle("location-page-active", page === "location");
   document.body.classList.toggle("cart-page-active", page === "cart");
+  document.body.classList.toggle("checkout-page-active", page === "checkout");
+  document.body.classList.toggle("admin-page-active", page.startsWith("admin-"));
+  if (page === "cart") {
+    elements.cartToast.classList.add("hidden");
+    elements.messageToast.classList.add("hidden");
+  }
   document.querySelectorAll(".page-view").forEach((view) => {
     view.classList.toggle("hidden", view !== target);
   });
@@ -79,10 +91,15 @@ function showPage(page, addHistory = true) {
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (page === "cart") renderCart();
+  if (page === "cart") {
+    renderCart();
+    updateHeaderCart();
+  }
   if (page === "checkout") renderCheckoutSummary();
   if (page === "home") window.requestAnimationFrame(updateCarouselControls);
 }
+
+window.showPage = showPage;
 
 function renderCategories() {
   const categories = [
@@ -161,15 +178,37 @@ function renderProducts() {
               alt="${escapeHTML(product.name)}"
               loading="lazy"
             />
-            ${product.label ? `<span class="product-label">${escapeHTML(product.label)}</span>` : ""}
             ${product.status === "habis" ? '<span class="product-status">SEDANG HABIS</span>' : ""}
           </div>
           <div class="product-info">
-            <span class="product-category">${escapeHTML(product.category)}</span>
+            <div class="product-category-row">
+              <span class="product-category">${escapeHTML(product.category)}</span>
+              ${product.label ? `<span class="product-label">${escapeHTML(product.label)}</span>` : ""}
+            </div>
             <h3 class="product-title">${escapeHTML(product.name)}</h3>
             <div class="product-bottom">
               <span class="product-price">${formatPrice(product.price)}</span>
-              <button class="add-button" type="button" data-add="${Number(product.id)}" aria-label="Tambah ${escapeHTML(product.name)} ke keranjang" ${product.status === "habis" ? "disabled" : ""}>${product.status === "habis" ? "–" : "+"}</button>
+              ${
+                product.status === "habis"
+                  ? '<button class="add-button" type="button" disabled aria-label="Menu sedang habis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>'
+                  : cart.has(Number(product.id))
+                    ? `
+                      <div class="product-quantity-control" aria-label="Jumlah ${escapeHTML(product.name)}">
+                        <button class="product-quantity-button" type="button" data-quantity="${Number(product.id)}" data-change="-1" aria-label="Kurangi jumlah ${escapeHTML(product.name)}">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg>
+                        </button>
+                        <span>${cart.get(Number(product.id))}</span>
+                        <button class="product-quantity-button" type="button" data-quantity="${Number(product.id)}" data-change="1" aria-label="Tambah jumlah ${escapeHTML(product.name)}">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                        </button>
+                      </div>
+                    `
+                    : `
+                      <button class="add-button" type="button" data-add="${Number(product.id)}" aria-label="Tambah ${escapeHTML(product.name)} ke keranjang">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                      </button>
+                    `
+              }
             </div>
           </div>
         </article>
@@ -180,8 +219,9 @@ function renderProducts() {
 
 function updateHeaderCart() {
   const count = getCartCount();
+  const isCartPage = document.body.classList.contains("cart-page-active");
   document.querySelector("#header-cart-count").textContent = String(count);
-  elements.cartToast.classList.toggle("hidden", count === 0);
+  elements.cartToast.classList.toggle("hidden", count === 0 || isCartPage);
   document.querySelector("#toast-total").textContent = formatPrice(getCartTotal());
   document.querySelector("#toast-subtitle").textContent =
     `${count} item di keranjang`;
@@ -193,6 +233,7 @@ function addToCart(id) {
 
   cart.set(id, (cart.get(id) ?? 0) + 1);
   updateHeaderCart();
+  renderProducts();
   document.querySelector("#toast-title").textContent =
     `${product.name} ditambahkan`;
   elements.cartToast.classList.remove("hidden");
@@ -207,6 +248,7 @@ function setQuantity(id, quantity) {
   if (quantity <= 0) cart.delete(id);
   else cart.set(id, quantity);
   updateHeaderCart();
+  renderProducts();
   renderCart();
   renderCheckoutSummary();
 }
@@ -288,29 +330,33 @@ function renderCheckoutSummary() {
     <h2>Ringkasan pesanan</h2>
     <div class="checkout-summary-items">${itemRows}</div>
     <div class="summary-row"><span>Total (${getCartCount()} item)</span><strong>${formatPrice(getCartTotal())}</strong></div>
-    <div class="checkout-policy"><span>✳</span><p>Pickup di kedai · Pembayaran QRIS</p></div>
   `;
 }
 
 function orderMessage(formData) {
+  const messagePrice = (price) => formatPrice(price).replace(/\u00a0/g, " ");
   const lines = [
-    "*PESANAN KEDAI TONG DJAJAKARTA*",
+    "Halo, admin Kedai Tong Djajakarta.",
     "",
-    `Nama: ${formData.get("customerName").trim()}`,
-    `WhatsApp pelanggan: ${formData.get("customerPhone").trim()}`,
-    "",
-    "*Detail pesanan:*",
+    "Saya ingin memesan:",
     ...getCartEntries().map(
-      ({ product, quantity }) =>
-        `- ${product.name} x${quantity} — ${formatPrice(product.price * quantity)}`,
+      ({ product, quantity }, index) =>
+        `${index + 1}. ${product.name}\n   Jumlah: ${quantity}\n   Harga satuan: ${messagePrice(product.price)}\n   Subtotal: ${messagePrice(product.price * quantity)}`,
     ),
     "",
-    `*Total: ${formatPrice(getCartTotal())}*`,
-    "Pengambilan: Pickup langsung di kedai (Basement GKB 2 UMM)",
-    "Pembayaran: QRIS",
+    `TOTAL PESANAN: ${messagePrice(getCartTotal())}`,
+    "",
+    "DATA PEMESAN:",
+    `Nama: ${formData.get("customerName").trim()}`,
+    `No. WhatsApp: ${formData.get("customerPhone").trim()}`,
   ];
   const note = formData.get("customerNote").trim();
   if (note) lines.push("", `Catatan: ${note}`);
+  lines.push(
+    "",
+    "Mohon konfirmasi pesanan saya.",
+    "Terima kasih.",
+  );
   return lines.join("\n");
 }
 
@@ -355,7 +401,6 @@ function handleDocumentClick(event) {
   const removeButton = event.target.closest("[data-remove]");
   if (removeButton) {
     setQuantity(Number(removeButton.dataset.remove), 0);
-    showMessage("Menu dihapus dari keranjang.");
     return;
   }
 
@@ -435,7 +480,18 @@ document.addEventListener(
 document.querySelector("#header-cart-button").addEventListener("click", () => showPage("cart"));
 document.querySelector("#open-location").addEventListener("click", () => showPage("location"));
 document.querySelector("#admin-button").addEventListener("click", () => {
-  showMessage("Halaman login admin akan dikerjakan pada tahap berikutnya.");
+  showPage(
+    document.body.classList.contains("admin-authenticated")
+      ? "admin-dashboard"
+      : "admin-login",
+  );
+});
+window.addEventListener("menu:updated", (event) => {
+  if (!Array.isArray(event.detail?.products)) return;
+  menuItems = event.detail.products;
+  renderCategories();
+  renderProducts();
+  updateHeaderCart();
 });
 elements.carouselTrack.addEventListener("scroll", updateCarouselControls, { passive: true });
 document.querySelectorAll("[data-carousel-to]").forEach((dot) => {
@@ -458,3 +514,7 @@ window.addEventListener("popstate", (event) => {
 
 updateCarouselControls();
 loadMenu();
+
+if (["#admin-login", "#admin-dashboard"].includes(window.location.hash)) {
+  showPage("admin-login", false);
+}
