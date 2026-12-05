@@ -137,25 +137,38 @@
       </div>
 
       <section class="page-view secondary-view hidden" id="location-view" data-page="location" aria-labelledby="location-title">
+        <div class="location-topbar">
+          <div class="location-topbar-inner">
+            <button class="back-button" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali</button>
+          </div>
+        </div>
         <div class="secondary-inner">
-          <button class="back-button" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali</button>
-          <div class="section-kicker"><span>INFO</span> KAMI MENUNGGUMU</div>
-          <h1 id="location-title">Mampir ke <em>kedai, yuk.</em></h1>
+          <h1 class="location-title" id="location-title">Informasi Kedai <em>Tong Djajakarta.</em></h1>
           <div class="location-layout">
             <div class="location-details">
-              <article><span class="detail-icon">⌖</span><div><small>ALAMAT</small><strong>Basement Gedung Kuliah Bersama (GKB) 2</strong><p>Universitas Muhammadiyah Malang, Kota Malang</p></div></article>
-              <article><span class="detail-icon">◷</span><div><small>JAM OPERASIONAL</small><strong>Senin – Jumat</strong><p>09.00 – 16.00 WIB</p></div></article>
-              <article><span class="detail-icon">♧</span><div><small>PENGAMBILAN PESANAN</small><strong>Pickup langsung di kedai</strong><p>Kami belum menyediakan layanan pengantaran.</p></div></article>
-              <a class="button button-red" href="https://maps.app.goo.gl/XRSgbpXteUWxMFVDA" target="_blank" rel="noopener noreferrer">Buka petunjuk arah <span aria-hidden="true">↗</span></a>
+              <article>
+                <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
+                <div><small>ALAMAT</small><strong>Basement Gedung Kuliah Bersama (GKB) 2 UMM</strong></div>
+              </article>
+              <article>
+                <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+                <div><small>JAM BUKA</small><strong>Senin–Jumat</strong><p>09.00–16.00 WIB</p></div>
+              </article>
             </div>
-            <iframe
-              class="map-frame"
-              title="Peta lokasi Kedai Tong Djajakarta di Basement GKB 2 UMM"
-              src="https://www.google.com/maps?q=Kedai%20Tong%20Djajakarta%20Basement%20GKB%202%20UMM&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
+            <div class="location-map">
+              <div class="location-map-heading">
+                <div><strong>Lokasi kedai</strong></div>
+                <a href="https://maps.app.goo.gl/XRSgbpXteUWxMFVDA" target="_blank" rel="noopener noreferrer">Buka Maps <span aria-hidden="true">↗</span></a>
+              </div>
+              <iframe
+                class="map-frame"
+                title="Peta lokasi Kedai Tong Djajakarta di Basement GKB 2 UMM"
+                src="https://www.google.com/maps?q=Kedai%20Tong%20Djajakarta%20Basement%20GKB%202%20UMM&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>

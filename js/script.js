@@ -68,6 +68,7 @@ function showPage(page, addHistory = true) {
   const target = document.querySelector(`[data-page="${page}"]`);
   if (!target) return;
 
+  document.body.classList.toggle("location-page-active", page === "location");
   document.querySelectorAll(".page-view").forEach((view) => {
     view.classList.toggle("hidden", view !== target);
   });
