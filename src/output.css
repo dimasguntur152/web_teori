@@ -919,6 +919,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .location-page-active #location-view {
   min-height: 100vh;
 }
+.cart-page-active .site-header {
+  display: none;
+}
+.cart-page-active #cart-view {
+  min-height: 100vh;
+}
 .location-topbar {
   background: var(--red);
 }
@@ -1171,13 +1177,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 13px;
 }
 .remove-item {
-  padding: 0;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  place-items: center;
   border: 0;
+  border-radius: 6px;
   background: transparent;
   color: var(--red-dark);
   cursor: pointer;
-  font-size: 10px;
-  text-decoration: underline;
+}
+.remove-item:hover {
+  background: #fff2f1;
+}
+.remove-item svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .cart-summary {
   display: grid;
@@ -1311,12 +1332,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   min-height: 66px;
   margin-inline: auto;
   padding: 10px 15px;
-  border: 0;
   border-radius: 15px;
-  background: var(--red);
+  background: var(--butter);
   box-shadow: 4px 4px 0 var(--ink);
-  color: white;
-  cursor: pointer;
+  color: var(--ink);
   text-align: left;
   animation: toast-in .25s ease both;
 }
@@ -1343,18 +1362,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 11px;
 }
 .toast-copy small {
-  color: rgb(255 255 255 / 82%);
+  color: var(--ink);
   font-size: 10px;
 }
 .toast-total {
-  color: var(--butter);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
-}
-.toast-arrow {
-  color: var(--butter);
-  font-size: 19px;
 }
 .toast-message {
   position: fixed;

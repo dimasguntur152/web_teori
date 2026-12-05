@@ -173,11 +173,13 @@
         </div>
       </section>
 
-      <section class="page-view secondary-view hidden" id="cart-view" data-page="cart" aria-labelledby="cart-title">
+      <section class="page-view secondary-view hidden" id="cart-view" data-page="cart" aria-label="Keranjang pesanan">
+        <div class="location-topbar">
+          <div class="location-topbar-inner">
+            <button class="back-button" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali</button>
+          </div>
+        </div>
         <div class="secondary-inner narrow-inner">
-          <button class="back-button" type="button" data-go-to="home"><span aria-hidden="true">←</span> Kembali ke menu</button>
-          <div class="section-kicker"><span>KERANJANG</span> PESANANMU</div>
-          <h1 id="cart-title">Pilihan <em>yang pas.</em></h1>
           <div id="cart-content"></div>
         </div>
       </section>
@@ -201,14 +203,13 @@
       </section>
     </main>
 
-    <button class="cart-toast hidden" id="cart-toast" type="button" aria-label="Buka keranjang">
+    <div class="cart-toast hidden" id="cart-toast" role="status" aria-live="polite">
       <span class="toast-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg>
       </span>
-      <span class="toast-copy"><strong id="toast-title">Ditambahkan ke keranjang</strong><small id="toast-subtitle">Lihat pesananmu</small></span>
+      <span class="toast-copy"><strong id="toast-title">Ditambahkan ke keranjang</strong><small id="toast-subtitle">0 item di keranjang</small></span>
       <span class="toast-total" id="toast-total"></span>
-      <span class="toast-arrow" aria-hidden="true">→</span>
-    </button>
+    </div>
 
     <div class="toast-message hidden" id="message-toast" role="status" aria-live="polite"></div>
     <script src="./js/script.js" defer></script>

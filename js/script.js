@@ -69,6 +69,7 @@ function showPage(page, addHistory = true) {
   if (!target) return;
 
   document.body.classList.toggle("location-page-active", page === "location");
+  document.body.classList.toggle("cart-page-active", page === "cart");
   document.querySelectorAll(".page-view").forEach((view) => {
     view.classList.toggle("hidden", view !== target);
   });
@@ -183,7 +184,7 @@ function updateHeaderCart() {
   elements.cartToast.classList.toggle("hidden", count === 0);
   document.querySelector("#toast-total").textContent = formatPrice(getCartTotal());
   document.querySelector("#toast-subtitle").textContent =
-    `${count} item · Lihat pesananmu`;
+    `${count} item di keranjang`;
 }
 
 function addToCart(id) {
@@ -240,7 +241,9 @@ function renderCart() {
           </div>
           <div class="cart-item-end">
             <strong>${formatPrice(product.price * quantity)}</strong>
-            <button class="remove-item" type="button" data-remove="${Number(product.id)}">Hapus</button>
+            <button class="remove-item" type="button" data-remove="${Number(product.id)}" aria-label="Hapus ${escapeHTML(product.name)}" title="Hapus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"></path></svg>
+            </button>
           </div>
         </article>
       `,
@@ -430,7 +433,6 @@ document.addEventListener(
   true,
 );
 document.querySelector("#header-cart-button").addEventListener("click", () => showPage("cart"));
-elements.cartToast.addEventListener("click", () => showPage("cart"));
 document.querySelector("#open-location").addEventListener("click", () => showPage("location"));
 document.querySelector("#admin-button").addEventListener("click", () => {
   showMessage("Halaman login admin akan dikerjakan pada tahap berikutnya.");

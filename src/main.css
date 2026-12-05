@@ -149,6 +149,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .narrow-inner { width: min(860px, calc(100% - 48px)); }
 .location-page-active .site-header { display: none; }
 .location-page-active #location-view { min-height: 100vh; }
+.cart-page-active .site-header { display: none; }
+.cart-page-active #cart-view { min-height: 100vh; }
 .location-topbar { background: var(--red); }
 .location-topbar-inner { width: min(1000px, calc(100% - 48px)); min-height: 64px; margin: auto; display: flex; align-items: center; }
 .location-topbar .back-button { margin: 0; color: white; }
@@ -194,7 +196,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .quantity-control span { min-width: 14px; font-size: 12px; font-weight: 800; text-align: center; }
 .cart-item-end { display: grid; justify-items: end; gap: 9px; }
 .cart-item-end strong { color: var(--red-dark); font-size: 13px; }
-.remove-item { padding: 0; border: 0; background: transparent; color: var(--red-dark); cursor: pointer; font-size: 10px; text-decoration: underline; }
+.remove-item { display: grid; width: 28px; height: 28px; padding: 5px; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--red-dark); cursor: pointer; }
+.remove-item:hover { background: #fff2f1; }
+.remove-item svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .cart-summary { display: grid; gap: 13px; margin-top: 18px; padding: 21px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
 .summary-row { display: flex; justify-content: space-between; gap: 15px; color: var(--muted); font-size: 12px; }
 .summary-row.total { padding-top: 13px; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; font-weight: 800; }
@@ -217,14 +221,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .checkout-summary-item strong { color: var(--ink); white-space: nowrap; }
 .checkout-summary .summary-row { padding-top: 12px; border-top: 1px solid var(--line); }
 
-.cart-toast { position: fixed; z-index: 30; right: 24px; bottom: 22px; left: 24px; display: flex; align-items: center; gap: 12px; width: min(440px, calc(100% - 48px)); min-height: 66px; margin-inline: auto; padding: 10px 15px; border: 0; border-radius: 15px; background: var(--red); box-shadow: 4px 4px 0 var(--ink); color: white; cursor: pointer; text-align: left; animation: toast-in .25s ease both; }
+.cart-toast { position: fixed; z-index: 30; right: 24px; bottom: 22px; left: 24px; display: flex; align-items: center; gap: 12px; width: min(440px, calc(100% - 48px)); min-height: 66px; margin-inline: auto; padding: 10px 15px; border-radius: 15px; background: var(--butter); box-shadow: 4px 4px 0 var(--ink); color: var(--ink); text-align: left; animation: toast-in .25s ease both; }
 .toast-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: white; color: var(--red); }
 .toast-icon svg { width: 20px; height: 20px; }
 .toast-copy { display: grid; flex: 1; gap: 3px; }
 .toast-copy strong { font-size: 11px; }
-.toast-copy small { color: rgb(255 255 255 / 82%); font-size: 10px; }
-.toast-total { color: var(--butter); font-size: 11px; font-weight: 800; white-space: nowrap; }
-.toast-arrow { color: var(--butter); font-size: 19px; }
+.toast-copy small { color: var(--ink); font-size: 10px; }
+.toast-total { color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
 .toast-message { position: fixed; z-index: 40; right: 20px; bottom: 104px; max-width: calc(100% - 40px); padding: 13px 17px; border: 1px solid var(--butter); border-radius: 12px; background: var(--ink); box-shadow: 4px 4px 0 var(--red); color: white; font-size: 12px; line-height: 1.5; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .dialog-description { color: var(--muted); font-size: 12px; line-height: 1.7; }
