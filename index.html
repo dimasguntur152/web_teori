@@ -234,11 +234,10 @@
             <span class="admin-eyebrow">AREA STAF</span>
             <h1>Masuk Admin</h1>
             <p>Masuk untuk mengelola menu Kedai Tong Djajakarta.</p>
-            <p class="admin-demo-notice">Purwarupa UI: isi username dan password apa saja. Login ini belum memakai autentikasi sungguhan.</p>
             <label>Username<input name="username" type="text" required maxlength="64" autocomplete="username" /></label>
             <label>Password<input name="password" type="password" required autocomplete="current-password" /></label>
             <p class="admin-feedback hidden" id="admin-login-feedback" role="alert"></p>
-            <button class="button button-red button-full" type="submit">Masuk ke panel</button>
+            <button class="button button-red button-full" type="submit">Login</button>
           </form>
         </div>
       </section>
@@ -253,7 +252,7 @@
               <button class="admin-sidebar-close" id="admin-sidebar-close" type="button" aria-label="Tutup navigasi">×</button>
             </div>
             <nav class="admin-navigation">
-              <button class="admin-nav-link active" type="button" data-admin-tab="overview"><span aria-hidden="true">⌂</span> Ringkasan</button>
+              <button class="admin-nav-link active" type="button" data-admin-tab="overview"><span aria-hidden="true">⌂</span> Status menu</button>
               <button class="admin-nav-link" type="button" data-admin-tab="products"><span aria-hidden="true">▤</span> Kelola menu</button>
             </nav>
             <button class="admin-nav-link admin-logout" type="button" data-admin-logout><span aria-hidden="true">↪</span> Keluar</button>
@@ -264,30 +263,27 @@
               <button class="admin-menu-toggle" id="admin-menu-toggle" type="button" aria-label="Buka navigasi admin" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
               </button>
-              <div class="admin-topbar-title"><small>ADMIN PANEL</small><strong id="admin-page-title">Ringkasan</strong></div>
+              <div class="admin-topbar-title"><small>KEDAI TONG DJAJAKARTA</small><strong id="admin-page-title">Ketersediaan Menu</strong></div>
               <span class="admin-user-label"><span aria-hidden="true"></span> Admin</span>
             </header>
 
             <main class="admin-content">
               <p class="admin-feedback hidden" id="admin-feedback" role="status" aria-live="polite"></p>
-              <p class="admin-prototype-notice">Mode purwarupa: perubahan menu hanya berlaku sementara di halaman ini dan akan kembali ke data awal setelah halaman dimuat ulang.</p>
 
               <section class="admin-panel" id="admin-overview">
                 <div class="admin-section-heading">
-                  <div><span class="admin-eyebrow">KEDAI TONG DJAJAKARTA</span><h1>Ringkasan</h1><p>Kelola ketersediaan dan informasi menu kedai.</p></div>
-                  <button class="button button-red" type="button" data-admin-tab="products">Kelola menu <span aria-hidden="true">→</span></button>
+                  <div><span class="admin-eyebrow">STATUS MENU</span><h1>Kondisi Menu Saat Ini</h1><p>Pantau jumlah menu yang tersedia dan sedang habis.</p></div>
                 </div>
                 <div class="admin-stat-grid">
-                  <article class="admin-stat-card"><span>Total menu</span><strong id="admin-total-count">0</strong><small>Produk terdaftar</small></article>
+                  <article class="admin-stat-card"><span>Jumlah menu</span><strong id="admin-total-count">0</strong><small>Menu terdaftar</small></article>
                   <article class="admin-stat-card"><span>Menu tersedia</span><strong id="admin-active-count">0</strong><small>Siap dipesan</small></article>
-                  <article class="admin-stat-card"><span>Sedang habis</span><strong id="admin-soldout-count">0</strong><small>Perlu diperbarui</small></article>
+                  <article class="admin-stat-card"><span>Menu habis</span><strong id="admin-soldout-count">0</strong><small>Perlu diperbarui</small></article>
                 </div>
-                <article class="admin-welcome-card"><div><span class="admin-eyebrow">PENGELOLAAN PRODUK</span><h2>Menu kedai, selalu terkini.</h2><p>Tambah menu baru, ubah detail produk, atau perbarui status ketersediaannya.</p></div><button class="button button-red" type="button" data-admin-tab="products">Buka daftar menu <span aria-hidden="true">→</span></button></article>
               </section>
 
               <section class="admin-panel hidden" id="admin-products">
                 <div class="admin-section-heading">
-                  <div><span class="admin-eyebrow">KATALOG KEDAI</span><h1>Kelola Menu</h1><p>Tambah, ubah, dan perbarui status menu.</p></div>
+                  <div><h1>Kelola Menu</h1><p>Tambah, ubah, dan perbarui status menu.</p></div>
                   <button class="button button-red" id="admin-add-product" type="button">+ Tambah menu</button>
                 </div>
 
@@ -299,7 +295,6 @@
                       <label>Kategori<input name="category" type="text" list="admin-category-options" required maxlength="60" placeholder="Pilih atau tulis kategori" /><datalist id="admin-category-options"></datalist></label>
                       <label>Harga (Rp)<input name="price" type="number" min="1" step="1" required placeholder="13000" /></label>
                       <label>Status ketersediaan<select name="status" required><option value="active">Tersedia</option><option value="habis">Habis</option></select></label>
-                      <label class="admin-form-wide">Deskripsi <span class="optional">(opsional)</span><textarea name="description" rows="2" maxlength="1000" placeholder="Deskripsi singkat menu"></textarea></label>
                       <label>Label <span class="optional">(opsional)</span><input name="label" type="text" maxlength="40" placeholder="Contoh: BEST SELLER" /></label>
                       <label>Gambar menu<input id="admin-image-input" name="image" type="file" accept="image/png,image/jpeg,image/webp" /><small>PNG, JPG, atau WEBP, maksimal 5 MB. Wajib untuk menu baru.</small></label>
                     </div>

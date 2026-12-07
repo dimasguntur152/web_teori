@@ -95,7 +95,7 @@ function renderProductRows() {
         <tr>
           <td><div class="admin-product-cell">
             <img src="${escapeAdminHTML(product.image)}" alt="" loading="lazy" />
-            <div><strong>${escapeAdminHTML(product.name)}</strong><small>${escapeAdminHTML(product.description || "Tanpa deskripsi")}</small></div>
+            <div><strong>${escapeAdminHTML(product.name)}</strong></div>
           </div></td>
           <td>${escapeAdminHTML(product.category)}</td>
           <td>${adminPrice(product.price)}</td>
@@ -209,7 +209,6 @@ function openProductEditor(product = null) {
     category: product.category,
     price: product.price,
     status: product.status,
-    description: product.description || "",
     label: product.label || "",
   })) {
     adminElements.productForm.elements.namedItem(name).value = value;
@@ -229,7 +228,6 @@ function submitProduct(event) {
   const formData = new FormData(adminElements.productForm);
   const name = formData.get("name").trim();
   const category = formData.get("category").trim();
-  const description = formData.get("description").trim();
   const label = formData.get("label").trim();
   const price = Number(formData.get("price"));
   const status = formData.get("status");
@@ -248,7 +246,7 @@ function submitProduct(event) {
     name,
     category,
     price,
-    description,
+    description: existing?.description || "",
     label,
     status,
     image,
@@ -295,7 +293,7 @@ function switchAdminTab(tab) {
   document.querySelector("#admin-products").classList.toggle("hidden", !isProducts);
   document.querySelector("#admin-page-title").textContent = isProducts
     ? "Kelola menu"
-    : "Ringkasan";
+    : "Ketersediaan Menu";
   document.querySelectorAll(".admin-navigation [data-admin-tab]").forEach((button) => {
     button.classList.toggle("active", button.dataset.adminTab === tab);
   });

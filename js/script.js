@@ -336,25 +336,28 @@ function renderCheckoutSummary() {
 function orderMessage(formData) {
   const messagePrice = (price) => formatPrice(price).replace(/\u00a0/g, " ");
   const lines = [
-    "Halo, admin Kedai Tong Djajakarta.",
+    "*PESANAN KEDAI TONG DJAJAKARTA*",
     "",
-    "Saya ingin memesan:",
-    ...getCartEntries().map(
+    "Halo Admin, saya ingin memesan:",
+    "",
+    "*Rincian pesanan*",
+    "",
+    getCartEntries().map(
       ({ product, quantity }, index) =>
-        `${index + 1}. ${product.name}\n   Jumlah: ${quantity}\n   Harga satuan: ${messagePrice(product.price)}\n   Subtotal: ${messagePrice(product.price * quantity)}`,
-    ),
+        `${index + 1}. *${product.name}*\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0• Jumlah: ${quantity}\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0• Harga satuan: ${messagePrice(product.price)}\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0• Subtotal: ${messagePrice(product.price * quantity)}`,
+    ).join("\n\n"),
     "",
-    `TOTAL PESANAN: ${messagePrice(getCartTotal())}`,
+    `*TOTAL PESANAN: ${messagePrice(getCartTotal())}*`,
     "",
-    "DATA PEMESAN:",
-    `Nama: ${formData.get("customerName").trim()}`,
-    `No. WhatsApp: ${formData.get("customerPhone").trim()}`,
+    "*Data pemesan*",
+    `  • Nama: ${formData.get("customerName").trim()}`,
+    `  • No. WhatsApp: ${formData.get("customerPhone").trim()}`,
   ];
   const note = formData.get("customerNote").trim();
-  if (note) lines.push("", `Catatan: ${note}`);
+  if (note) lines.push("", `• *Catatan:* ${note}`);
   lines.push(
     "",
-    "Mohon konfirmasi pesanan saya.",
+    "Mohon konfirmasi ketersediaan dan pesanan saya ya.",
     "Terima kasih.",
   );
   return lines.join("\n");

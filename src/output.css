@@ -995,10 +995,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: 20px;
   background: var(--paper);
   box-shadow: 0 18px 55px rgb(38 35 31 / 8%);
+  text-align: center;
 }
 .admin-login-logo {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
+  justify-self: center;
   margin-bottom: 2px;
   border-radius: 50%;
   object-fit: cover;
@@ -1012,7 +1014,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .admin-login-card h1 {
   margin: -10px 0 -12px;
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 500;
 }
 .admin-login-card > p:not(.admin-feedback) {
@@ -1021,24 +1023,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 12px;
   line-height: 1.6;
 }
-.admin-demo-notice, .admin-prototype-notice {
-  padding: 10px 12px;
-  border: 1px solid #f1dfaa;
-  border-radius: 9px;
-  background: #fff9e7;
-  color: #806522;
-  font-size: 10px !important;
-  line-height: 1.55 !important;
-}
-.admin-prototype-notice {
-  margin: 0 0 18px;
-}
 .admin-login-card label, .admin-form-grid label {
   display: grid;
   gap: 7px;
   color: var(--ink);
   font-size: 11px;
   font-weight: 700;
+}
+.admin-login-card label {
+  text-align: left;
 }
 .admin-login-card input, .admin-form-grid input, .admin-form-grid select, .admin-form-grid textarea {
   width: 100%;
@@ -1258,7 +1251,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: clamp(29px, 4vw, 38px);
   font-weight: 500;
 }
-.admin-section-heading p, .admin-welcome-card p {
+.admin-section-heading p {
   margin: 0;
   color: var(--muted);
   font-size: 12px;
@@ -1272,7 +1265,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
 }
-.admin-stat-card, .admin-welcome-card, .admin-editor-card, .admin-table-card {
+.admin-stat-card, .admin-editor-card, .admin-table-card {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: white;
@@ -1282,6 +1275,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: grid;
   gap: 8px;
   padding: 19px;
+  border-color: var(--red);
 }
 .admin-stat-card > span {
   color: var(--muted);
@@ -1303,23 +1297,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .admin-stat-card:nth-child(3) strong {
   color: var(--red);
-}
-.admin-welcome-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 17px;
-  padding: 23px;
-}
-.admin-welcome-card h2 {
-  margin: 7px 0;
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 500;
-}
-.admin-welcome-card p {
-  max-width: 560px;
 }
 .admin-editor-card {
   margin-bottom: 18px;
@@ -1367,9 +1344,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 9px;
   font-weight: 400;
   line-height: 1.5;
-}
-.admin-form-wide {
-  grid-column: 1 / -1;
 }
 .admin-image-preview {
   display: flex;
@@ -1461,16 +1435,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: block;
   color: var(--ink);
   font-size: 11px;
-}
-.admin-product-cell small {
-  display: block;
-  max-width: 240px;
-  margin-top: 3px;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 9px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .admin-status {
   display: inline-flex;
@@ -2381,7 +2345,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     border-radius: 16px;
   }
   .admin-login-card h1 {
-    font-size: 29px;
+    font-size: 26px;
   }
   .admin-topbar {
     min-height: 64px;
@@ -2423,24 +2387,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .admin-stat-card small {
     font-size: 8px;
   }
-  .admin-welcome-card {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
-    padding: 18px;
-  }
-  .admin-welcome-card h2 {
-    font-size: 20px;
-  }
   .admin-editor-card {
     padding: 16px;
   }
   .admin-form-grid {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-  .admin-form-wide {
-    grid-column: auto;
   }
   .admin-table-heading {
     align-items: start;
