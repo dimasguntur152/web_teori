@@ -268,13 +268,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--ink);
   font-family: var(--serif);
   font-size: 15px;
-  letter-spacing: .035em;
+  letter-spacing: 0.035em;
 }
 .brand-copy small {
   color: var(--muted);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
 }
 .header-actions {
   display: flex;
@@ -348,7 +348,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--paper);
   text-align: left;
   cursor: pointer;
-  transition: border-color .2s, transform .2s;
+  transition: border-color 0.2s, transform 0.2s;
 }
 .address-card:hover {
   border-color: var(--red);
@@ -381,7 +381,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .15em;
+  letter-spacing: 0.15em;
 }
 .address-copy strong {
   font-family: var(--serif);
@@ -401,14 +401,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .carousel-track {
   display: flex;
-  height: clamp(400px, 32vw, 420px);
+  width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  border-radius: 22px;
-  box-shadow: 4px 4px 0 var(--ink);
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  overscroll-behavior-x: contain;
+  box-shadow: none;
+  scroll-snap-type: x mandatory;
 }
 .carousel-track::-webkit-scrollbar {
   display: none;
@@ -416,13 +414,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .carousel-slide {
   position: relative;
   flex: 0 0 100%;
-  height: 100%;
-  min-height: 0;
-  padding: 38px clamp(24px, 5vw, 58px);
-  overflow: hidden;
-  border: 1px solid var(--ink);
-  border-radius: 22px;
-  background: radial-gradient(circle at 92% 12%, rgb(255 207 36 / 18%) 0 86px, transparent 87px), radial-gradient(circle at 2% 100%, rgb(200 16 30 / 6%) 0 145px, transparent 146px), repeating-linear-gradient(135deg, rgb(38 35 31 / 2%) 0 1px, transparent 1px 14px), #fff;
+  width: 100%;
+  min-width: 0;
   scroll-snap-align: start;
 }
 .carousel-slide:not(.banner-slide)::before {
@@ -439,40 +432,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   z-index: 1;
 }
 .banner-slide {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border-color: #a50e12;
-  background: #a50e12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
 }
 .banner-slide img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 .about-slide, .social-slide, .gallery-slide {
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-.about-slide {
-  padding-top: 26px;
-  padding-bottom: 26px;
-}
-.slide-kicker {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--red);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .15em;
-}
-.slide-kicker span {
-  color: var(--red);
+  width: 100%;
+  min-width: 0;
+  padding: clamp(22px, 3.2vw, 38px);
 }
 .carousel-controls {
   display: flex;
@@ -493,23 +472,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: 99px;
   background: #c8c8c8;
   cursor: pointer;
-  transition: width .2s ease, background .2s ease;
+  transition: width 0.2s ease, background 0.2s ease;
 }
 .carousel-dot.active {
   width: 23px;
   background: var(--butter);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
-.about-layout h2, .social-heading h2, .gallery-heading h2, .menu-heading h2, .secondary-inner h1 {
-  margin: 15px 0 12px;
+.menu-heading h2, .secondary-inner h1 {
+  margin: 0;
+  color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(35px, 5vw, 60px);
+  font-size: clamp(34px, 4.5vw, 52px);
   font-weight: 500;
   line-height: 1.03;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
 }
-.about-layout h2 em, .social-heading h2 em, .gallery-heading h2 em, .menu-heading h2 em, .secondary-inner h1 em {
-  color: var(--butter);
+.menu-heading h2 em, .secondary-inner h1 em {
+  color: var(--red);
+  font-weight: 500;
+}
+.social-heading h2, .gallery-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.social-heading h2 em, .gallery-heading h2 em {
+  color: var(--red);
   font-weight: 500;
 }
 .button {
@@ -524,7 +517,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   cursor: pointer;
   font-size: 12px;
   font-weight: 800;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .button:hover {
   transform: translateY(-2px);
@@ -547,25 +540,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--red);
 }
 .about-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 24px);
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
 }
-.about-layout h2, .social-heading h2, .gallery-heading h2, .menu-heading h2, .secondary-inner h1 {
+.about-layout h2 {
   margin: 0;
-  color: var(--ink);
-  font-size: clamp(34px, 4.5vw, 52px);
-}
-.about-layout h2 em, .social-heading h2 em, .gallery-heading h2 em, .menu-heading h2 em, .secondary-inner h1 em {
   color: var(--red);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(22px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+.about-layout h2 em {
+  color: inherit;
+  font-style: normal;
+  font-weight: inherit;
+}
+.about-copy {
+  max-width: 64ch;
+  margin-inline: auto;
+  text-align: center;
 }
 .about-copy p {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: #6f6558;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: clamp(11.5px, 1.35vw, 14px);
+  line-height: 1.7;
+  text-align: center;
+}
+.about-copy p:last-child {
+  margin-bottom: 0;
 }
 .text-link {
   display: inline-flex;
@@ -583,9 +595,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 28px;
+  gap: clamp(12px, 2.4vw, 28px);
 }
-.social-heading h2, .gallery-heading h2, .menu-heading h2 {
+.menu-heading h2 {
   margin-top: 13px;
 }
 .social-heading > p, .menu-heading > p {
@@ -598,19 +610,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .social-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-  margin-top: 28px;
+  gap: clamp(10px, 1.4vw, 13px);
+  margin-top: clamp(16px, 2.6vw, 28px);
 }
 .social-card {
   display: flex;
   align-items: center;
   gap: 13px;
-  min-height: 91px;
-  padding: 16px;
+  min-height: clamp(72px, 8.5vw, 91px);
+  padding: clamp(12px, 1.6vw, 16px);
   border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--paper);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .social-card:hover {
   transform: translateY(-3px);
@@ -649,22 +661,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .photo-grid {
   display: grid;
   grid-template-columns: 1.18fr 1fr 1fr 1fr;
-  gap: 13px;
-  margin-top: 28px;
+  align-items: end;
+  gap: clamp(8px, 1.2vw, 13px);
+  margin-top: clamp(14px, 2.4vw, 28px);
 }
 .photo-grid img {
   width: 100%;
-  height: 205px;
+  height: clamp(120px, 18vw, 210px);
   border-radius: 14px;
   background: var(--butter);
   object-fit: cover;
 }
 .photo-grid img:first-child {
-  height: 240px;
-}
-.gallery-slide {
-  padding-top: 30px;
-  padding-bottom: 30px;
+  height: clamp(135px, 21vw, 240px);
 }
 .menu-section {
   padding-top: 56px;
@@ -735,7 +744,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
-  transition: .2s ease;
+  transition: 0.2s ease;
 }
 .category-chip:hover, .category-chip.active {
   border-color: var(--ink);
@@ -760,7 +769,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   outline-offset: 3px;
   background: var(--paper);
   color: var(--ink);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .product-card:hover {
   transform: translateY(-3px);
@@ -788,7 +797,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--ink);
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: .05em;
+  letter-spacing: 0.05em;
 }
 .product-status {
   position: absolute;
@@ -800,7 +809,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: white;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
 }
 .product-info {
   padding: 13px 14px 14px;
@@ -809,7 +818,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .product-title {
@@ -821,6 +830,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-family: var(--serif);
   font-size: 16px;
   line-height: 1.2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -851,7 +861,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   cursor: pointer;
   font-size: 22px;
   line-height: 1;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .add-button:hover {
   background: #f2f2f2;
@@ -938,7 +948,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .location-layout {
   display: grid;
-  grid-template-columns: .85fr 1.15fr;
+  grid-template-columns: 0.85fr 1.15fr;
   gap: 26px;
   margin-top: 34px;
 }
@@ -1121,7 +1131,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .checkout-layout {
   display: grid;
-  grid-template-columns: 1fr .8fr;
+  grid-template-columns: 1fr 0.8fr;
   align-items: start;
   gap: 22px;
   margin-top: 30px;
@@ -1231,7 +1241,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: white;
   cursor: pointer;
   text-align: left;
-  animation: toast-in .25s ease both;
+  animation: toast-in 0.25s ease both;
 }
 .toast-icon {
   display: grid;
@@ -1307,7 +1317,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .photo-grid img, .photo-grid img:first-child {
-    height: 175px;
+    height: clamp(115px, 18vw, 165px);
   }
 }
 @media (max-width: 680px) {
@@ -1365,47 +1375,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .showcase-carousel {
     margin-top: 12px;
   }
-  .carousel-track {
-    height: 360px;
-    border-radius: 17px;
-  }
-  .carousel-slide {
-    padding: 14px 18px;
-    border-radius: 17px;
-  }
-  .banner-slide {
-    padding: 0;
-  }
-  .about-slide {
-    padding-top: 12px;
-    padding-bottom: 12px;
+  .about-slide, .social-slide, .gallery-slide {
+    padding: 22px 20px;
   }
   .carousel-controls {
     padding-top: 11px;
   }
   .about-layout {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .about-layout h2 {
-    font-size: clamp(29px, 8vw, 34px);
+    gap: 10px;
   }
   .about-copy p {
     margin-bottom: 8px;
-    font-size: 11px;
-    line-height: 1.45;
-  }
-  .social-slide, .gallery-slide {
-    padding: 14px 18px;
+    line-height: 1.55;
   }
   .social-heading h2, .gallery-heading h2 {
-    font-size: 30px;
+    font-size: clamp(24px, 7vw, 30px);
   }
   .social-heading, .gallery-heading, .menu-heading {
     align-items: start;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .social-heading > p, .menu-heading > p {
     max-width: 380px;
@@ -1416,11 +1405,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   }
   .social-links {
     grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 10px;
+    margin-top: 14px;
   }
   .social-card {
     min-height: 64px;
+    padding: 12px 14px;
   }
   .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1428,7 +1418,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
     margin-top: 12px;
   }
   .photo-grid img, .photo-grid img:first-child {
-    height: 90px;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
   .menu-section {
     padding-top: 48px;
@@ -1558,8 +1549,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
