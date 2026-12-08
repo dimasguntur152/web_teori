@@ -171,6 +171,9 @@
     white-space: nowrap;
     border-width: 0;
   }
+  .grid {
+    display: grid;
+  }
   .hidden {
     display: none;
   }
@@ -402,6 +405,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .carousel-track {
   display: flex;
   width: 100%;
+  aspect-ratio: 16 / 9;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -415,7 +419,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   position: relative;
   flex: 0 0 100%;
   width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
   min-width: 0;
+  overflow: hidden;
   scroll-snap-align: start;
 }
 .carousel-slide:not(.banner-slide)::before {
@@ -435,14 +442,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
 }
 .banner-slide img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: contain;
 }
 .about-slide, .social-slide, .gallery-slide {
@@ -450,8 +454,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   flex-direction: column;
   justify-content: center;
   width: 100%;
+  height: 100%;
   min-width: 0;
-  padding: clamp(22px, 3.2vw, 38px);
+  padding: clamp(16px, 3vw, 38px);
 }
 .carousel-controls {
   display: flex;
@@ -492,16 +497,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--red);
   font-weight: 500;
 }
-.social-heading h2, .gallery-heading h2 {
+.gallery-heading h2 {
   margin: 0;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(26px, 4vw, 48px);
+  font-size: clamp(22px, 3.8vw, 46px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
-.social-heading h2 em, .gallery-heading h2 em {
+.gallery-heading h2 em {
   color: var(--red);
   font-weight: 500;
 }
@@ -543,7 +548,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 2.2vw, 24px);
+  gap: clamp(5px, 1.8vw, 24px);
   width: 100%;
   max-width: 760px;
   margin-inline: auto;
@@ -553,9 +558,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   margin: 0;
   color: var(--red);
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: clamp(22px, 3.6vw, 44px);
+  font-size: clamp(14px, 3.8vw, 44px);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.025em;
   text-align: center;
 }
@@ -570,10 +575,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   text-align: center;
 }
 .about-copy p {
-  margin: 0 0 12px;
+  margin: 0 0 clamp(4px, 1vw, 12px);
   color: #6f6558;
-  font-size: clamp(11.5px, 1.35vw, 14px);
-  line-height: 1.7;
+  font-size: clamp(11px, 1.35vw, 14px);
+  line-height: 1.65;
   text-align: center;
 }
 .about-copy p:last-child {
@@ -591,7 +596,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 12px;
   font-weight: 800;
 }
-.social-heading, .gallery-heading, .menu-heading {
+.gallery-heading, .menu-heading {
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -600,28 +605,73 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .menu-heading h2 {
   margin-top: 13px;
 }
-.social-heading > p, .menu-heading > p {
+.menu-heading > p {
   max-width: 300px;
   margin: 0 0 5px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
 }
+.social-slide {
+  align-items: center;
+  background: var(--paper);
+  text-align: center;
+}
+.social-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 14px);
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+.social-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(16px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+.social-heading h2 em {
+  display: inline-block;
+  color: var(--red);
+  font-style: italic;
+  font-weight: 800;
+}
+.social-heading > p {
+  max-width: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(8.5px, 1.3vw, 13px);
+  line-height: 1.45;
+  text-align: center;
+}
 .social-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.4vw, 13px);
-  margin-top: clamp(16px, 2.6vw, 28px);
+  gap: clamp(10px, 2vw, 22px);
+  width: 100%;
+  max-width: 720px;
+  margin: clamp(12px, 2.4vw, 28px) auto 0;
 }
 .social-card {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 13px;
-  min-height: clamp(72px, 8.5vw, 91px);
-  padding: clamp(12px, 1.6vw, 16px);
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 12px);
+  min-height: clamp(72px, 15vw, 180px);
+  padding: clamp(12px, 2.4vw, 28px) clamp(12px, 2vw, 24px);
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: clamp(12px, 1.8vw, 18px);
   background: var(--paper);
+  text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .social-card:hover {
@@ -630,50 +680,111 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .social-symbol {
   display: grid;
-  width: 43px;
-  height: 43px;
+  width: clamp(28px, 4.2vw, 50px);
+  height: clamp(28px, 4.2vw, 50px);
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 13px;
+  border-radius: clamp(8px, 1.2vw, 14px);
   background: var(--red);
   color: white;
-  font-size: 24px;
+  font-size: clamp(15px, 2.2vw, 24px);
 }
 .social-card > span:nth-child(2) {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: clamp(2px, 0.4vw, 5px);
 }
 .social-card small {
-  font-size: 8px;
+  order: 2;
+  font-size: clamp(7px, 0.9vw, 9px);
+  line-height: 1.2;
 }
 .social-card strong {
+  order: 1;
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: clamp(12px, 1.8vw, 19px);
+  line-height: 1.2;
 }
 .social-out {
-  margin-left: auto;
+  position: absolute;
+  top: clamp(8px, 1.4vw, 14px);
+  right: clamp(10px, 1.6vw, 16px);
   color: var(--red);
-  font-size: 18px;
+  font-size: clamp(12px, 1.5vw, 17px);
+  opacity: 0.75;
 }
 .gallery-heading > .text-link {
-  margin-bottom: 5px;
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+.gallery-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-height: 310px;
+  margin-top: clamp(6px, 2vw, 22px);
+  overflow: hidden;
+  border-radius: 14px;
 }
 .photo-grid {
+  --gallery-gap: clamp(8px, 1.4vw, 14px);
   display: grid;
-  grid-template-columns: 1.18fr 1fr 1fr 1fr;
-  align-items: end;
-  gap: clamp(8px, 1.2vw, 13px);
-  margin-top: clamp(14px, 2.4vw, 28px);
+  height: 100%;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--gallery-gap)) / 2);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--gallery-gap);
+  transform: translateX( calc(-1 * var(--gallery-page, 0) * (100% + var(--gallery-gap))) );
+  transition: transform 0.3s ease;
 }
 .photo-grid img {
   width: 100%;
-  height: clamp(120px, 18vw, 210px);
+  height: 100%;
+  min-height: 0;
   border-radius: 14px;
   background: var(--butter);
   object-fit: cover;
 }
-.photo-grid img:first-child {
-  height: clamp(135px, 21vw, 240px);
+.gallery-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(6px, 1.4vw, 12px);
+}
+.gallery-nav-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--red);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.gallery-nav-button:hover:not(:disabled) {
+  background: var(--butter);
+  color: var(--ink);
+}
+.gallery-nav-button:disabled {
+  border-color: var(--line);
+  color: #b5aba0;
+  cursor: not-allowed;
+}
+.gallery-page-indicator {
+  min-width: 34px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
 }
 .menu-section {
   padding-top: 56px;
@@ -1313,12 +1424,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .photo-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .photo-grid img, .photo-grid img:first-child {
-    height: clamp(115px, 18vw, 165px);
-  }
 }
 @media (max-width: 680px) {
   html {
@@ -1375,51 +1480,105 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .showcase-carousel {
     margin-top: 12px;
   }
+  .carousel-slide:not(.banner-slide)::before {
+    inset: 6px;
+    border-radius: 12px;
+  }
   .about-slide, .social-slide, .gallery-slide {
-    padding: 22px 20px;
+    padding: 12px 14px;
   }
   .carousel-controls {
     padding-top: 11px;
   }
   .about-layout {
-    gap: 10px;
+    gap: 6px;
   }
   .about-copy p {
-    margin-bottom: 8px;
-    line-height: 1.55;
+    font-size: clamp(9.8px, 2.45vw, 13.5px);
+    line-height: 1.34;
   }
-  .social-heading h2, .gallery-heading h2 {
-    font-size: clamp(24px, 7vw, 30px);
+  .social-heading {
+    align-items: center;
+    gap: 4px;
   }
-  .social-heading, .gallery-heading, .menu-heading {
+  .social-heading h2 {
+    font-size: clamp(14px, 3.8vw, 24px);
+    line-height: 1.08;
+  }
+  .social-heading > p {
+    font-size: clamp(8px, 2.15vw, 11px);
+    line-height: 1.3;
+  }
+  .social-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: clamp(6px, 2vw, 14px);
+  }
+  .social-card {
+    min-height: 0;
+    padding: clamp(8px, 2vw, 16px) 10px;
+    gap: clamp(4px, 1vw, 8px);
+    border-radius: 12px;
+  }
+  .social-symbol {
+    width: clamp(24px, 6.2vw, 36px);
+    height: clamp(24px, 6.2vw, 36px);
+    border-radius: 9px;
+    font-size: clamp(12px, 3.2vw, 18px);
+  }
+  .social-card > span:nth-child(2) {
+    gap: 2px;
+  }
+  .social-card small {
+    font-size: clamp(6.5px, 1.7vw, 8.5px);
+    letter-spacing: 0.1em;
+  }
+  .social-card strong {
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  .social-out {
+    top: 6px;
+    right: 8px;
+    font-size: 11px;
+  }
+  .gallery-heading {
+    align-items: end;
+    flex-direction: row;
+    gap: 10px;
+  }
+  .gallery-heading h2 {
+    font-size: clamp(14px, 4.2vw, 26px);
+    line-height: 1.1;
+  }
+  .gallery-heading > .text-link {
+    margin-bottom: 2px;
+    gap: 5px;
+    font-size: clamp(10px, 2.6vw, 12px);
+  }
+  .photo-grid {
+    --gallery-gap: 9px;
+  }
+  .photo-grid img {
+    border-radius: 10px;
+  }
+  .gallery-nav {
+    gap: 10px;
+  }
+  .gallery-nav-button {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .gallery-page-indicator {
+    font-size: 10px;
+  }
+  .menu-heading {
     align-items: start;
     flex-direction: column;
     gap: 10px;
   }
-  .social-heading > p, .menu-heading > p {
+  .menu-heading > p {
     max-width: 380px;
-  }
-  .social-heading > p {
-    font-size: 11px;
-    line-height: 1.5;
-  }
-  .social-links {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .social-card {
-    min-height: 64px;
-    padding: 12px 14px;
-  }
-  .photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    margin-top: 12px;
-  }
-  .photo-grid img, .photo-grid img:first-child {
-    height: auto;
-    aspect-ratio: 4 / 3;
   }
   .menu-section {
     padding-top: 48px;
@@ -1544,6 +1703,34 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   }
   .address-copy > span {
     font-size: 9px;
+  }
+  .about-slide, .social-slide, .gallery-slide {
+    padding: 10px 12px;
+  }
+  .about-copy p {
+    font-size: clamp(8.3px, 2.55vw, 9.6px);
+    line-height: 1.28;
+  }
+  .social-card {
+    padding: 7px 8px;
+    gap: 3px;
+  }
+  .social-symbol {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+  .social-card small {
+    font-size: 6.5px;
+    letter-spacing: 0.08em;
+  }
+  .social-card strong {
+    font-size: 11px;
+  }
+  .gallery-nav-button {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

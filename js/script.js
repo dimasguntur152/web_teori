@@ -453,5 +453,40 @@ window.addEventListener("popstate", (event) => {
   showPage(event.state?.page ?? "home", false);
 });
 
+function setupGalleryPagination() {
+  const grid = document.querySelector("#gallery-grid");
+  const prevButton = document.querySelector("#gallery-prev");
+  const nextButton = document.querySelector("#gallery-next");
+  const indicator = document.querySelector("#gallery-indicator");
+  if (!grid || !prevButton || !nextButton || !indicator) return;
+
+  const totalPages = Math.max(1, Math.ceil(grid.children.length / 2));
+  let currentPage = 0;
+
+  const renderGalleryPage = () => {
+    grid.style.setProperty("--gallery-page", String(currentPage));
+    prevButton.disabled = currentPage === 0;
+    nextButton.disabled = currentPage >= totalPages - 1;
+    indicator.textContent = `${currentPage + 1} / ${totalPages}`;
+  };
+
+  prevButton.addEventListener("click", () => {
+    if (currentPage > 0) {
+      currentPage -= 1;
+      renderGalleryPage();
+    }
+  });
+
+  nextButton.addEventListener("click", () => {
+    if (currentPage < totalPages - 1) {
+      currentPage += 1;
+      renderGalleryPage();
+    }
+  });
+
+  renderGalleryPage();
+}
+
+setupGalleryPagination();
 updateCarouselControls();
 loadMenu();
