@@ -438,14 +438,7 @@ function handleDocumentClick(event) {
 
 async function loadMenu() {
   try {
-    const response = await fetch("./menu.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`menu.json mengembalikan status ${response.status}`);
-    }
-    const menu = await response.json();
-    if (!Array.isArray(menu)) {
-      throw new Error("Format menu.json tidak valid.");
-    }
+    const menu = await window.MenuApi.getMenus();
     menuItems = menu.filter(
       (item) =>
         Number.isFinite(Number(item.id)) &&
@@ -462,9 +455,7 @@ async function loadMenu() {
     elements.emptyMenu.querySelector("h3").textContent =
       "Katalog belum dapat dimuat";
     elements.emptyMenu.querySelector("p").textContent =
-      window.location.protocol === "file:"
-        ? "Chrome membatasi pembacaan menu.json saat index.html dibuka langsung. Buka website melalui Live Server atau server lokal."
-        : "Periksa koneksi dan jalankan website melalui server lokal agar menu.json dapat dibaca.";
+      "Pastikan Composer sudah dijalankan dan situs dibuka melalui server PHP. Lihat README untuk langkah menjalankannya.";
     document.querySelector("#reset-menu-filter").classList.add("hidden");
   }
 }

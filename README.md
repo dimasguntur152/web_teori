@@ -1,8 +1,15 @@
 # Kedai Tong Djajakarta
 
-## Menjalankan purwarupa
+## Menjalankan website dan API
 
-Buka `index.html` menggunakan Live Server. Situs ini masih berupa purwarupa UI tanpa backend.
+API menu PHP membaca data dari `menu.json`; database tidak diperlukan. Pastikan PHP 8.1+ dan Composer tersedia, lalu jalankan dari direktori proyek:
+
+```powershell
+composer install
+php -S 127.0.0.1:8000
+```
+
+Buka `http://127.0.0.1:8000` di browser. Endpoint `GET /api/menus.php` mengirim daftar menu dalam format JSON. Jangan membuka `index.html` langsung atau menggunakan Live Server saja karena keduanya tidak menjalankan endpoint PHP.
 
 ## Purwarupa admin
 

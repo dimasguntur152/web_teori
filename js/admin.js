@@ -133,14 +133,7 @@ async function loadProducts() {
 
   adminElements.tableCount.textContent = "Memuat menu...";
   try {
-    const response = await fetch("./menu.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`menu.json mengembalikan status ${response.status}`);
-    }
-    const menu = await response.json();
-    if (!Array.isArray(menu)) {
-      throw new Error("Format menu.json tidak valid.");
-    }
+    const menu = await window.MenuApi.getMenus();
     adminProducts = menu.map((product) => ({
       ...product,
       id: Number(product.id),
@@ -155,7 +148,7 @@ async function loadProducts() {
     adminElements.tableCount.textContent = "Menu tidak dapat dimuat";
     setFeedback(
       adminElements.feedback,
-      "Data menu belum dapat dibaca. Buka situs melalui Live Server dan pastikan menu.json tersedia.",
+      "Data menu dari API gagal dimuat. Pastikan Composer dan server PHP sudah berjalan.",
     );
   }
 }
