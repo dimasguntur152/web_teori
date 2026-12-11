@@ -2,7 +2,7 @@
 
 ## Menjalankan website dan API
 
-API menu PHP membaca data dari `menu.json`; database tidak diperlukan. Pastikan PHP 8.1+ dan Composer tersedia, lalu jalankan dari direktori proyek:
+API menu PHP membaca data dari `menu.json`. Pastikan PHP 8.1+ dan Composer tersedia, lalu jalankan dari direktori proyek:
 
 ```powershell
 composer install
