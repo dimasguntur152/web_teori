@@ -16,7 +16,7 @@
     "price": 15000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794287275/Americano_Mango.png",
     "category": "Kopi",
-    "label": "DARK SERIES",
+    "label": null,
     "status": "active"
   },
   {
@@ -26,7 +26,7 @@
     "price": 15000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285299/Americano_Lycchee.webp",
     "category": "Kopi",
-    "label": "DARK SERIES",
+    "label": null,
     "status": "active"
   },
   {
@@ -36,7 +36,7 @@
     "price": 15000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285300/Americano_Peach.webp",
     "category": "Kopi",
-    "label": "DARK SERIES",
+    "label": null,
     "status": "active"
   },
   {
@@ -86,7 +86,7 @@
     "price": 13000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285294/Kopi_Susu_Mantap.webp",
     "category": "Kopi",
-    "label": "FAVORIT!",
+    "label": "BEST SELLER",
     "status": "active"
   },
   {
@@ -186,7 +186,7 @@
     "price": 13000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285297/MATCHA.jpg",
     "category": "Non-Kopi",
-    "label": "BEST SELLER!",
+    "label": "BEST SELLER",
     "status": "active"
   },
   {
@@ -196,7 +196,7 @@
     "price": 15000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285295/Light_Spark_Lychee.webp",
     "category": "Non-Kopi",
-    "label": "LIGHT SERIES",
+    "label": null,
     "status": "active"
   },
   {
@@ -206,7 +206,7 @@
     "price": 15000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285295/Light_Spark_Mango.webp",
     "category": "Non-Kopi",
-    "label": "LIGHT SERIES",
+    "label": null,
     "status": "active"
   },
   {
@@ -216,7 +216,7 @@
     "price": 15000,
     "image": "https://res.cloudinary.com/wezbgh2i/image/upload/v1794285296/Light_Spark_Peach.webp",
     "category": "Non-Kopi",
-    "label": "LIGHT SERIES",
+    "label": null,
     "status": "active"
   },
   {
