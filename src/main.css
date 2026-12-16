@@ -791,7 +791,7 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   border-radius: 10px;
-  object-fit: cover;
+  object-fit: contain;
 }
 .product-label {
   position: absolute;
@@ -882,6 +882,16 @@ textarea:focus-visible {
   color: #8d8d8d;
   cursor: not-allowed;
   transform: none;
+}
+.add-button svg,
+.product-quantity-button svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 .empty-state {
   padding: 50px 20px;
@@ -1885,7 +1895,7 @@ textarea:focus-visible {
   .category-list { flex-wrap: nowrap; width: calc(100vw - 32px); padding-bottom: 5px; overflow-x: auto; }
   .category-chip { flex: 0 0 auto; }
   .result-count { align-self: end; }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .product-image-wrap { height: 145px; padding: 7px; }
   .product-status { inset: 7px; }
   .product-info { padding: 10px; }
